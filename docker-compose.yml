@@ -1,0 +1,28 @@
+# Short Link with Docker Compose (Hostinger VPS, any VPS, or your own machine).
+# 1. Set ADMIN_PASSWORD and SHORT_DOMAINS below, or put them in a .env file next to this one.
+# 2. Run: docker compose up -d
+# 3. Open http://<server-ip>:3000 and log in with ADMIN_PASSWORD.
+services:
+  shortlink:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD}
+      SHORT_DOMAINS: ${SHORT_DOMAINS:-}
+      API_KEY: ${API_KEY:-}
+      SESSION_SECRET: ${SESSION_SECRET:-}
+      TRUST_PROXY: ${TRUST_PROXY:-true}
+      PUBLIC_SHORTEN: ${PUBLIC_SHORTEN:-false}
+      TZ: ${TZ:-Asia/Bangkok}
+    volumes:
+      - shortlink-data:/app/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  shortlink-data:

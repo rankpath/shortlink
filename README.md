@@ -6,6 +6,28 @@ One Node.js file, no dependencies, no build step. UI follows the Short Link bran
 ย่อลิงก์บนโดเมนของคุณเอง ดูสถิติคลิก (อุปกรณ์ เบราว์เซอร์ ที่มา ประเทศ) ดาวน์โหลด QR code และเชื่อมต่อผ่าน API
 ข้อมูลทั้งหมดเก็บบนเซิร์ฟเวอร์ของคุณ ไม่ส่งไปที่อื่น
 
+## One-click deploy
+
+<!-- TODO before publishing: replace RAILWAY_TEMPLATE_CODE, ZEABUR_TEMPLATE_CODE and HOSTINGER_PARTNER_CODE with the real codes from each partner dashboard. -->
+
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/RAILWAY_TEMPLATE_CODE)
+[![Deploy on Zeabur](https://zeabur.com/button.svg)](https://zeabur.com/templates/ZEABUR_TEMPLATE_CODE)
+[![Deploy on Hostinger](https://assets.hostinger.com/vps/deploy.svg)](https://www.hostinger.com/deploy?template=rankpath/shortlink&ref=HOSTINGER_PARTNER_CODE)
+
+After you deploy, do three things:
+
+1. Set `ADMIN_PASSWORD` (required) and `SHORT_DOMAINS` (your short domain, e.g. `https://s.example.com`).
+2. Attach a persistent volume at `/app/data`. Without it, links and clicks are lost on every redeploy.
+3. Open `/health`. It should show `{"ok":true,"service":"short-link"}`. Then log in at `/`.
+
+**ภาษาไทย:** กดปุ่มด้านบนเพื่อติดตั้ง Short Link บนโฮสต์ของคุณเองในคลิกเดียว จากนั้นทำ 3 อย่าง
+
+1. ตั้งค่า `ADMIN_PASSWORD` (จำเป็น) และ `SHORT_DOMAINS` (โดเมนลิงก์สั้นของคุณ เช่น `https://s.example.com`)
+2. ต่อ volume ถาวรไว้ที่ `/app/data` ถ้าไม่ต่อ ลิงก์และสถิติคลิกจะหายทุกครั้งที่ deploy ใหม่
+3. เปิด `/health` ต้องเห็น `{"ok":true,"service":"short-link"}` แล้วค่อยเข้าสู่ระบบที่หน้าแรก
+
+The repo includes `railway.json` (Docker build + health check) and `docker-compose.yml` (for a VPS, including Hostinger VPS).
+
 ## Features
 
 | Feature | Notes |
@@ -109,9 +131,18 @@ Put Nginx, Caddy or Cloudflare in front for TLS and point the short domain at it
 
 Without a disk (for example on a free instance), links and clicks are lost on every deploy or restart.
 
-### Railway / Fly (Docker)
+### Railway / Zeabur / Fly (Docker)
 
-Deploy from the `Dockerfile`, add the same environment variables, and attach a persistent volume at `/app/data` (or mount it elsewhere and set `DATA_DIR` to that path). Set `TRUST_PROXY=true` so client IPs and https come from the platform proxy. Fly.io also needs its own `fly.toml`, which this repo does not include.
+Deploy from the `Dockerfile` (Railway reads `railway.json` for the build and the `/health` check), add the same environment variables, and attach a persistent volume at `/app/data` (or mount it elsewhere and set `DATA_DIR` to that path). Set `TRUST_PROXY=true` so client IPs and https come from the platform proxy. Fly.io also needs its own `fly.toml`, which this repo does not include.
+
+### Docker Compose (Hostinger VPS or any VPS)
+
+```bash
+git clone https://github.com/rankpath/shortlink && cd shortlink
+ADMIN_PASSWORD=change-me SHORT_DOMAINS=https://s.example.com docker compose up -d
+```
+
+Data stays in the `shortlink-data` volume. Put Caddy, Nginx or Cloudflare in front for HTTPS.
 
 ### Custom domains
 
@@ -153,3 +184,7 @@ Rate limits: 120 API requests per minute per IP, 10 login attempts per 15 minute
 Colours and type follow the Short Link brand guide (`brand/short-link-brand-guide.html`). Deep Purple `#2D0B5B` is the logo colour, Pink `#FF4D8D` is for the main button and charts (with Navy Ink text, never white), Purple `#7C3AED` is for links and icons, Blush `#FFE8F0` is for surfaces, Navy Ink `#170528` is for text, and red `#B42318` is for errors only. Fonts: Manrope (English) and Noto Sans Thai (Thai, no letter-spacing, line height 1.7).
 
 The logo files are in `public/brand/` (SVG and PNG, traced from the brand sheets; ask the designer for the original vector file for print). To change the footer credit or its link, edit the `BRAND` object at the top of the script in `public/index.html`.
+
+## License
+
+MIT. See [LICENSE](LICENSE). You can use, change and host it, including for commercial work.
