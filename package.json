@@ -2,6 +2,11 @@
   "name": "url-shortener",
   "version": "1.0.0",
   "description": "Short Link: self-hosted URL shortener with click analytics, QR codes and a REST API. Runs on Node or in Docker.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rankpath/shortlink"
+  },
   "private": true,
   "type": "module",
   "engines": {
