@@ -8,11 +8,13 @@ One Node.js file, no dependencies, no build step. UI follows the Short Link bran
 
 ## One-click deploy
 
-<!-- TODO before publishing: replace RAILWAY_TEMPLATE_CODE, ZEABUR_TEMPLATE_CODE and HOSTINGER_PARTNER_CODE with the real codes from each partner dashboard. -->
-
+<!-- Deploy buttons are hidden until the real codes exist. To show them: replace RAILWAY_TEMPLATE_CODE, ZEABUR_TEMPLATE_CODE and HOSTINGER_PARTNER_CODE, then move the three lines below out of this comment.
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/RAILWAY_TEMPLATE_CODE)
 [![Deploy on Zeabur](https://zeabur.com/button.svg)](https://zeabur.com/templates/ZEABUR_TEMPLATE_CODE)
 [![Deploy on Hostinger](https://assets.hostinger.com/vps/deploy.svg)](https://www.hostinger.com/deploy?template=rankpath/shortlink&ref=HOSTINGER_PARTNER_CODE)
+-->
+
+Deploy anywhere that runs Docker: Railway, Zeabur, Render, Fly or a VPS (see the sections below).
 
 After you deploy, do three things:
 
